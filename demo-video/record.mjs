@@ -18,7 +18,7 @@ const marks = [];
 // Overlay helpers (caption lower-third, title cards, fake cursor) injected on every load.
 await page.addInitScript(() => {
   const css = `
-  #tv-cap{position:fixed;left:32px;bottom:32px;z-index:99999;display:flex;align-items:center;gap:14px;background:rgba(6,20,27,.94);color:#fff;padding:14px 20px 14px 14px;border-radius:14px;box-shadow:0 20px 50px -10px rgba(6,20,27,.5);font-family:Inter,system-ui,sans-serif;transition:opacity .35s, transform .35s;opacity:0;transform:translateY(10px)}
+  #tv-cap{position:fixed;left:280px;bottom:28px;z-index:99999;display:flex;align-items:center;gap:14px;background:rgba(6,20,27,.94);color:#fff;padding:14px 20px 14px 14px;border-radius:14px;box-shadow:0 20px 50px -10px rgba(6,20,27,.5);font-family:Inter,system-ui,sans-serif;transition:opacity .35s, transform .35s;opacity:0;transform:translateY(10px)}
   #tv-cap.on{opacity:1;transform:none}
   #tv-cap .n{background:#1F9D6B;border-radius:9px;padding:8px 10px;font-weight:700;font-size:13px;letter-spacing:.04em}
   #tv-cap .t{font-size:19px;font-weight:600;letter-spacing:-.01em}
@@ -137,7 +137,7 @@ await click(page.locator("button", { hasText: "Run AI extraction" }), { pause: 3
 await page.waitForSelector("text=AI analysis", { timeout: 9000 });
 await cap("10", "Discrepancies caught before filing", "Carton, weight & spec mismatches with human approval");
 await wait(1300);
-await click(page.locator("button", { hasText: /^Approve$/ }));
+await click(page.getByRole("button", { name: "Approve", exact: true }));
 await wait(1100);
 
 // ---------- 5. Customs ----------
